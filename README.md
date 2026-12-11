@@ -221,4 +221,9 @@ Version 0.1. Known limits are listed in [section 6 of the specification](docs/SP
 
 All example data are invented. **No patient data belongs in this repository.**
 
-Licensed under MIT or Apache-2.0, at your option.
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option. Unless you state otherwise, any contribution you intentionally submit for inclusion in this work, as defined in the Apache-2.0 license, is dual-licensed as above, without any additional terms or conditions.
