@@ -1,0 +1,16 @@
+[package]
+name = "pedcode-import"
+description = "Convert pedigree images to PedCode with a vision model (Azure OpenAI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pedcode = { path = "../pedcode" }
+
+# The model is called from here on the desktop only. In the browser (iNotes) the
+# requests go through the iNotes server, which holds the prompts and credentials.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq = { version = "3", features = ["json"] }
+serde_json = "1"
+base64 = "0.23"

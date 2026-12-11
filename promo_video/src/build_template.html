@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #ffffff; overflow: hidden; font-family: "Inter", sans-serif; }
+    #b-pane { position: absolute; z-index: 2; left: 0; top: 0; width: 900px; height: 1080px; background: #F3F6F6; border-right: 2px solid #DCE4E5; }
+    #b-file { position: absolute; left: 32px; top: 22px; font: 600 20px "Inter"; color: #5B6B6E; letter-spacing: 0.01em; }
+    #b-code { position: absolute; left: 32px; top: 62px; width: 836px; font: 400 20px/28px "JetBrains Mono", monospace; color: #34484C; }
+    .ln { white-space: pre-wrap; padding-left: 4.4em; text-indent: -4.4em; border-radius: 4px; }
+    .ln .kw { color: #00838F; font-weight: 700; }
+    #tk-dx, #tk-var { border-radius: 4px; }
+    #b-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+    #b-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #b-cam svg { position: absolute; left: 920px; top: 70px; width: 981px; height: 809px; overflow: visible; }
+    #b-cam svg text { font-family: "Inter", sans-serif; }
+    #b-reveal { position: absolute; inset: 0; background: #00838F; z-index: 5; }
+    #b-word { position: absolute; left: 160px; top: 380px; font: 800 170px/1 "Inter"; letter-spacing: -0.03em; color: #ffffff; }
+    #b-sub { position: absolute; left: 168px; top: 590px; font: 500 46px/1.2 "Inter"; color: #E3F4F5; }
+  </style>
+  <div id="root" data-composition-id="build" data-width="1920" data-height="1080">
+    <div id="b-pane">
+      <div id="b-file">hboc.pedc</div>
+      <div id="b-code">
+%%LINES%%
+      </div>
+    </div>
+    <div id="b-stage" data-layout-allow-overflow><div id="b-cam">
+%%SVG%%
+    </div></div>
+    <div id="b-reveal" data-layout-ignore>
+      <div id="b-word">PedCode</div>
+      <div id="b-sub">A plain-text language for family pedigrees</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const Z = (z, X, Y, cx = 1410, cy = 540) => ({ scale: z, x: cx - X * z, y: cy - Y * z });
+    const cam = (t, z, vx, vy, d = 0.6) => tl.to("#b-cam", { ...Z(z, vx + 930, vy + 170), duration: d, ease: "power3.inOut" }, t);
+    const typeLn = (id, t, d = 0.3) => tl.fromTo(`#${id.replace(/-/g, "_")} .tx`, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "none", immediateRender: false }, t);
+    const pop = (pid, t) => tl.fromTo(`#p-${pid}`, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, t);
+    const conn = (idx, t) => idx.forEach((i, k) => tl.fromTo(`#conn .cn:nth-child(${i + 1})`, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none", immediateRender: false }, t + k * 0.02));
+
+    // start state
+    gsap.set(".ln.hid .tx", { clipPath: "inset(0 100% 0 0)" });
+    gsap.set(".person, #conn .cn, #genlab, #legend", { opacity: 0 });
+    gsap.set("#b-cam", { transformOrigin: "0 0", ...Z(2.4, 1220, 180) });
+    gsap.set("#b-reveal", { clipPath: "inset(0 100% 0 0)" });
+
+    // hook: gen I
+    gsap.set("#L_I_1 .tx", { clipPath: "inset(0 0% 0 0)" }); gsap.set("#p-I-1", { opacity: 1 });
+    typeLn("L-I-2", 0.5, 0.4); pop("I-2", 0.95);
+    tl.to("#b-cam", { ...Z(2.2, 1250, 180), duration: 1.9, ease: "none" }, 0.5);
+    typeLn("L-I-3", 2.4, 0.25); typeLn("L-I-4", 2.7, 0.25);
+    cam(2.55, 1.6, 540, 40, 0.6); pop("I-3", 2.75); pop("I-4", 3.0);
+
+    // reveal
+    tl.fromTo("#b-reveal", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.inOut", immediateRender: false }, 3.4);
+    tl.fromTo("#b-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 3.75);
+    tl.fromTo("#b-sub", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.05);
+    cam(4.2, 1.25, 480, 120, 0.1);
+    tl.to("#b-reveal", { clipPath: "inset(0 0% 0 100%)", duration: 0.45, ease: "power3.inOut" }, 5.9);
+
+    // build gens II-IV
+    ["II-1", "II-2", "II-3", "II-4", "II-5"].forEach((p, i) => { typeLn("L-" + p, 6.4 + i * 0.25, 0.2); pop(p, 6.55 + i * 0.25); });
+    cam(7.6, 1.0, 480, 304, 0.7);
+    tl.to("#genlab", { opacity: 1, duration: 0.3 }, 7.9);
+    ["III-1", "III-2", "III-3", "III-4", "III-5", "IV-1", "IV-2"].forEach((p, i) => { typeLn("L-" + p, 7.8 + i * 0.17, 0.15); pop(p, 7.9 + i * 0.17); });
+    typeLn("u1", 9.05, 0.14); conn([0, 1, 2, 3, 4], 9.15);
+    typeLn("u2", 9.2, 0.14); conn([5, 6, 7, 8, 9, 10], 9.3);
+    typeLn("u3", 9.35, 0.14); conn([11, 12, 13, 14, 15, 16, 17], 9.45);
+    typeLn("u4", 9.5, 0.14); conn([18, 19, 20, 21, 22], 9.6);
+    typeLn("tw", 9.65, 0.14);
+
+    // punch: diagnosis on II-3
+    tl.to("#L_II_3", { backgroundColor: "#DDEFF0", duration: 0.25 }, 10.0);
+    tl.to("#tk-dx", { backgroundColor: "#00838F", color: "#ffffff", duration: 0.25 }, 10.15);
+    cam(10.0, 2.2, 740, 205);
+    tl.to("#L_II_3", { backgroundColor: "rgba(221,239,240,0)", duration: 0.25 }, 12.4);
+    tl.to("#tk-dx", { backgroundColor: "rgba(0,131,143,0)", color: "#34484C", duration: 0.25 }, 12.4);
+
+    // punch: variants on III-1
+    tl.to("#v1, #v2, #L_III_1", { backgroundColor: "#DDEFF0", duration: 0.25 }, 12.6);
+    tl.to("#tk-var", { backgroundColor: "#00838F", color: "#ffffff", duration: 0.25 }, 12.75);
+    cam(12.6, 2.2, 300, 410);
+    tl.to("#v1, #v2, #L_III_1", { backgroundColor: "rgba(221,239,240,0)", duration: 0.25 }, 15.2);
+    tl.to("#tk-var", { backgroundColor: "rgba(0,131,143,0)", color: "#34484C", duration: 0.25 }, 15.2);
+
+    // pull back, payoff
+    cam(15.4, 1.0, 480, 304, 0.7);
+    tl.to("#b-pane", { x: -920, duration: 0.6, ease: "power3.inOut" }, 17.0);
+    tl.to("#b-cam", { ...Z(1.12, 480.5 + 930, 304 + 170, 960, 470), duration: 0.6, ease: "power3.inOut" }, 17.0);
+    tl.to("#legend", { opacity: 1, duration: 0.4 }, 17.5);
+    tl.to("#b-cam", { ...Z(1.15, 480.5 + 930, 304 + 170, 960, 462), duration: 1.85, ease: "none" }, 17.6);
+    window.__timelines["build"] = tl;
+  </script>
+</template>

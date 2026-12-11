@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Build input for trunk only (see ../../build_web.sh). iNotes serves the viewer from
+     templates/family_pedigree/editor.html, which provides the PedHost object. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>PedCode viewer</title>
+    <link data-trunk rel="rust" data-bin="pedcode-viewer" data-wasm-opt="s" />
+  </head>
+  <body>
+    <canvas id="pedcode_canvas"></canvas>
+  </body>
+</html>

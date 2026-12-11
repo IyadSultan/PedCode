@@ -1,0 +1,21 @@
+[package]
+name = "pedcode-viewer"
+description = "Interactive viewer/editor for PedCode pedigrees"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pedcode = { path = "../pedcode" }
+pedcode-import = { path = "../pedcode-import" }
+eframe = "0.38"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rfd = "0.18"
+
+# Browser build (iNotes): see build_web.sh.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement"] }

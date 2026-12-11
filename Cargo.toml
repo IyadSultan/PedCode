@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/pedcode", "crates/pedcode-viewer", "crates/pedcode-import"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"

@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #00838F; overflow: hidden; }
+    #t-win { position: absolute; left: 190px; top: 130px; width: 1540px; height: 700px; background: #0B1F22; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,40,45,0.35); }
+    #t-bar { position: absolute; left: 0; top: 0; right: 0; height: 52px; border-bottom: 1px solid #1E3A3E; }
+    .t-dot { position: absolute; top: 18px; width: 16px; height: 16px; border-radius: 50%; background: #2C4C51; }
+    #t-body { position: absolute; left: 48px; top: 88px; right: 48px; font: 400 32px/50px "JetBrains Mono", monospace; color: #D6E9EB; }
+    #t-body .tx { white-space: pre; }
+    .t-cmd .pr { color: #4FC3CB; }
+    .t-out { color: #8FB3B7; }
+  </style>
+  <div id="root" data-composition-id="term" data-width="1920" data-height="1080">
+    <div id="t-win">
+      <div id="t-bar"><div class="t-dot" style="left:22px"></div><div class="t-dot" style="left:48px"></div><div class="t-dot" style="left:74px"></div></div>
+      <div id="t-body">
+        <div class="t-cmd" id="t-c1"><span class="tx"><span class="pr">$ </span>pedcode check hboc.pedc</span></div>
+        <div class="t-out" id="t-o1"><span class="tx">hboc.pedc: ok, 16 individuals, 4 unions, 0 warnings</span></div>
+        <div class="t-cmd" id="t-c2"><span class="tx"><span class="pr">$ </span>pedcode pdf hboc.pedc</span></div>
+        <div class="t-out" id="t-o2"><span class="tx">wrote hboc.pdf</span></div>
+        <div class="t-cmd" id="t-c3"><span class="tx"><span class="pr">$ </span>pedcode fhir hboc.pedc -o hboc.fhir.json</span></div>
+        <div class="t-out" id="t-o3"><span class="tx">wrote hboc.fhir.json</span></div>
+        <div class="t-cmd" id="t-c4"><span class="tx"><span class="pr">$ </span>pedcode ped hboc.pedc</span></div>
+        <div class="t-out" id="t-o4"><span class="tx">F001  I-1  0  0  1  2</span></div>
+        <div class="t-out" id="t-o5"><span class="tx">F001  I-2  0  0  2  1</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#t-body .tx", { clipPath: "inset(0 100% 0 0)" });
+    tl.fromTo("#t-win", { y: 700 }, { y: 0, duration: 0.55, ease: "power3.out" }, 0);
+    const steps = [["#t-c1", 0.5, 0.55, "steps(24)"], ["#t-o1", 1.15, 0.12, "none"],
+                   ["#t-c2", 1.45, 0.45, "steps(22)"], ["#t-o2", 1.95, 0.1, "none"],
+                   ["#t-c3", 2.25, 0.6, "steps(40)"], ["#t-o3", 2.9, 0.1, "none"],
+                   ["#t-c4", 3.2, 0.45, "steps(22)"], ["#t-o4", 3.7, 0.1, "none"], ["#t-o5", 3.78, 0.1, "none"]];
+    steps.forEach(([s, t, d, e]) => tl.fromTo(`${s} .tx`, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: e, immediateRender: false }, t));
+    tl.to("#t-win", { scale: 1.04, duration: 1.4, ease: "none" }, 4.0);
+    window.__timelines["term"] = tl;
+  </script>
+</template>

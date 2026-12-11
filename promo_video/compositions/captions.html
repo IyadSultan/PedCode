@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; top: 920px; text-align: center; }
+    .cap span { display: inline-block; padding: 14px 30px; background: #102A2E; color: #ffffff; border-radius: 8px; font: 600 44px/1.2 "Inter", sans-serif; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap1" class="cap clip" data-start="0.2" data-duration="3.15"><span>Write the family as text</span></div>
+    <div id="cap2" class="cap clip" data-start="6.4" data-duration="3.4"><span>Every relative, every union</span></div>
+    <div id="cap3" class="cap clip" data-start="10.0" data-duration="2.45"><span>Diagnoses with age at onset</span></div>
+    <div id="cap4" class="cap clip" data-start="12.6" data-duration="2.7"><span>Gene variants, VUS included</span></div>
+    <div id="cap5" class="cap clip" data-start="15.4" data-duration="1.55"><span>Standard NSGC symbols, drawn for you</span></div>
+    <div id="cap6" class="cap clip" data-start="17.4" data-duration="2.05"><span>16 people. 4 generations. One file.</span></div>
+    <div id="cap7" class="cap clip" data-start="20.0" data-duration="2.3"><span>Check it from the command line</span></div>
+    <div id="cap8" class="cap clip" data-start="22.4" data-duration="2.55"><span>Export PDF, FHIR R4 or linkage PED</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [["#cap1", 0.2], ["#cap2", 6.4], ["#cap3", 10.0], ["#cap4", 12.6], ["#cap5", 15.4], ["#cap6", 17.4], ["#cap7", 20.0], ["#cap8", 22.4]]
+      .forEach(([id, t]) => tl.fromTo(`${id} span`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, t));
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+pedcode 0.1
+title "Symbol reference (synthetic)"
+family F002
+
+condition CF "Cystic fibrosis" omim:219700
+condition HL "Hearing loss"    hpo:HP:0000365
+
+variant C1 CFTR c.1521_1523del p.(Phe508del) tx:NM_000492.4 class:P
+
+I-1   M d:1990
+I-2   F d:1995
+II-1  M b:1950
+II-2  F b:1952
+II-3  M b:1955
+II-4  F b:1957
+III-1 M b:1978 carrier var:C1/het
+III-2 F b:1980 carrier var:C1/het consultand
+III-3 M b:1982 nochildren:choice
+III-4 NB b:1984 sex:AFAB
+III-5 F b:1979
+IV-1  M b:2005 dx:CF var:C1/hom
+IV-2  U sab ga:8w
+IV-3  F b:2008 dx:HL adopted:in
+IV-4  M b:2010
+IV-5  M b:2010
+IV-6  F top ga:14w dx:CF
+IV-7  U pregnancy ga:12w
+IV-8  M sb ga:32w
+IV-9  U n:3
+
+I-1   = I-2   -> II-1 II-3
+II-1  = II-2  -> III-1 III-3
+II-3  = II-4  -> III-2 III-4
+III-1 = III-2 consang degree:"first cousins" -> IV-1 IV-2 IV-3 IV-4 IV-5 IV-6 IV-7
+III-5 = III-1 separated -> IV-8 IV-9
+
+twins mz IV-4 IV-5

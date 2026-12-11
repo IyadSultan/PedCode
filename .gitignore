@@ -1,0 +1,11 @@
+target/
+.claude/
+.DS_Store
+
+# Promo video: rendered movie and build caches
+promo_video/*.mp4
+promo_video/node_modules/
+promo_video/.hyperframes/
+promo_video/assets/bgm/raw.wav
+promo_video/.thumbnails/
+promo_video/.waveform-cache/

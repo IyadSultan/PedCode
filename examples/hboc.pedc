@@ -1,0 +1,60 @@
+pedcode 0.1
+title "Synthetic family: hereditary breast and ovarian cancer"
+family F001
+date 2026-12-10
+
+# Conditions: CODE "Label" [ontology codes] [color:#rrggbb]
+condition BrCa "Breast cancer"   icd10:C50
+condition OvCa "Ovarian cancer"  icd10:C56
+condition PrCa "Prostate cancer" icd10:C61
+
+# Variants: ID GENE c.HGVS [p.HGVS] [tx:transcript] class:P|LP|VUS|LB|B
+variant V1 BRCA1 c.5266dupC p.(Gln1756Profs*74) tx:NM_007294.4 class:P
+variant V2 ATM   c.1229T>C  p.(Val410Ala)       tx:NM_000051.4 class:VUS
+
+# Individuals: ID gender [attributes]
+I-1   M b:1930 d:2001 dx:PrCa@68y
+I-2   F b:1934 d:2015
+I-3   M b:1932 d:1999 cause:"myocardial infarction"
+I-4   F b:1936 d:1988 dx:OvCa@50y var:V1/obligate
+
+II-1  F b:1958 var:V2/het
+II-2  M b:1960 var:V2/het
+II-3  F b:1962 dx:BrCa@44y var:V1/het
+II-4  M b:1965 var:V1/neg
+II-5  F b:1968 d:2012 dx:BrCa@39y dx:OvCa@43y
+
+III-1 F b:1988 proband dx:BrCa@36y var:V1/het var:V2/het eval:E+ documented
+III-2 M b:1990 var:V1/neg
+III-3 F b:1993 presymptomatic var:V1/het
+III-4 F b:1993 var:V1/neg
+III-5 M b:1986
+
+IV-1  F b:2015
+IV-2  U pregnancy ga:20w
+
+# Unions: A = B [options] -> children in birth order
+I-1   = I-2   -> II-1 II-2
+I-3   = I-4   -> II-3 II-4 II-5
+II-2  = II-3  -> III-1 III-2 III-3 III-4
+III-5 = III-1 -> IV-1 IV-2
+
+twins dz III-3 III-4
+
+# layout: pos ID x y  (x = slot, y = generation; delete a line to get the suggested position back)
+pos I-1 2.44 1
+pos I-2 4 1
+pos I-3 8 1
+pos I-4 9.5 1
+pos II-1 1 2
+pos II-2 4.88 2
+pos II-3 8 2
+pos II-4 9 2
+pos II-5 10 2
+pos III-1 3.25 3
+pos III-2 4.5 3
+pos III-3 5.5 3
+pos III-4 6.5 3
+pos III-5 2.25 3
+pos IV-1 2.25 4
+pos IV-2 3.25 4
